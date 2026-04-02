@@ -1,0 +1,60 @@
+# Terraform files
+terraform.tfvars            # Contains sensitive AWS configuration
+.terraform/                 # Local Terraform cache
+.terraform.lock.hcl         # Terraform dependency lock file
+terraform.tfstate           # State file with sensitive data
+terraform.tfstate.backup    # Backup state file
+*.tfstate                   # Any state files
+*.tfstate.*                 # State file backups
+crash.log                   # Terraform crash logs
+
+# SSH Keys
+.ssh/
+id_ed25519
+id_ed25519.pub
+*.pem
+*.key
+
+# AWS Credentials
+~/.aws/
+.aws/credentials
+.aws/config
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyc
+*.egg-info/
+.venv/
+venv/
+env/
+.env
+
+# IDE/Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+*.sublime-project
+*.sublime-workspace
+
+# OS files
+.DS_Store
+Thumbs.db
+*.log
+
+# Ansible
+*.retry
+.ansible/
+inventory.ini.bak
+
+# Local environment
+.env.local
+.env.*.local
+
+# Temporary files
+*.tmp
+*.temp
+*.bak

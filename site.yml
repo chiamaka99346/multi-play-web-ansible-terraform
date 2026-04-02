@@ -1,0 +1,47 @@
+# Play 1 - Install & Configure Web Server
+- name: Install and configure nginx
+  hosts: web
+  become: true
+  tasks:
+    - name: Install nginx
+      apt:
+        name: nginx
+        state: present
+        update_cache: yes
+
+    - name: Ensure nginx is started and enabled
+      service:
+        name: nginx
+        state: started
+        enabled: yes
+
+# Play 2 - Deploy Static Content
+- name: Deploy static website content
+  hosts: web
+  become: true
+  handlers:
+    - name: Reload nginx
+      service:
+        name: nginx
+        state: reloaded
+  tasks:
+    - name: Copy index.html to web server
+      copy:
+        src: files/index.html
+        dest: /var/www/html/index.html
+        owner: www-data
+        group: www-data
+        mode: "0644"
+      notify: Reload nginx
+
+# Play 3 - Verify Deployment from controller
+- name: Verify website is accessible
+  hosts: localhost
+  gather_facts: false
+  tasks:
+    - name: Check each web server returns HTTP 200
+      uri:
+        url: "http://{{ item }}"
+        return_content: no
+        status_code: 200
+      loop: "{{ groups['web'] }}"
